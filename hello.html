@@ -633,6 +633,62 @@
     hideBtn.addEventListener("click", function () {
       testBarEl.classList.add("hidden");
     });
+    function findGiftInfoByName(giftName) {
+  if (!giftSelect || !giftSelect.options) {
+    return { amount: 1, label: giftName || "Rose" };
+  }
+  const target = String(giftName || "").toLowerCase().trim();
+  for (let i = 0; i < giftSelect.options.length; i++) {
+    const opt = giftSelect.options[i];
+    const parts = String(opt.value || "").split("|");
+    const amt = parseInt(parts[0], 10) || 1;
+    const name = (parts[1] || opt.textContent || "").trim();
+    if (
+      name.toLowerCase() === target ||
+      name.toLowerCase().includes(target) ||
+      target.includes(name.toLowerCase())
+    ) {
+      return { amount: amt, label: name || "Rose" };
+    }
+  }
+  return { amount: 1, label: giftName || "Rose" };
+}
+
+window.handleLiveEvent = function (data) {
+  if (!data || !data.type || typeof triggerSupporter !== "function") return;
+
+  const user = String(data.user || "").trim();
+  if (!user) return;
+
+  const gender =
+    data.gender === "female" || data.gender === "male"
+      ? data.gender
+      : (genderSelect && genderSelect.value) || "male";
+
+  const repeatCount = Math.min(Math.max(Number(data.count) || 1, 1), 20);
+
+  if (data.type === "join") {
+    // ဝင်ရောက်လာသူအတွက် 1 ကြိမ် ထည့်သွင်းခြင်း (လိုအပ်ပါက 0/1 amount ဖြင့် ခေါ်နိုင်သည်)
+    triggerSupporter(user, 0, "Join", gender);
+  } else if (data.type === "like") {
+    // Like များစွာ တစ်ပြိုင်နက် မပြည့်ကျပ်စေရန် အနည်းငယ် ခြားပြီး ထည့်သွင်းခြင်း
+    for (let i = 0; i < Math.min(repeatCount, 5); i++) {
+      setTimeout(function () {
+        triggerSupporter(user, 1, "Like", gender);
+      }, i * 400);
+    }
+  } else if (data.type === "gift") {
+    const giftInfo = findGiftInfoByName(data.giftName || data.gift || "Rose");
+    const totalAmount = giftInfo.amount * repeatCount;
+    triggerSupporter(user, totalAmount, giftInfo.label, gender);
+  }
+};
+
+window.addEventListener("message", function (event) {
+  if (event.data && event.data.source === "tiktok-live-bridge") {
+    window.handleLiveEvent(event.data.payload);
+  }
+});
   </script>
 </body>
 </html>

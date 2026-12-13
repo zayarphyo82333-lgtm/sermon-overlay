@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      width: 1080px;
+      height: 1920px;
+      background: url("bg.jpg") center center / cover no-repeat #1a120b;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", Arial, sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+.aura-ring {
+      position: absolute;
+      left: 520px;
+      top:560px;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 248, 190, 0.35) 0deg 10deg,
+        rgba(250, 204, 21, 0.05) 10deg 20deg
+      );
+      -webkit-mask-image: radial-gradient(circle, transparent 46%, #000 52%, #000 76%, transparent 92%);
+      mask-image: radial-gradient(circle, transparent 46%, #000 52%, #000 76%, transparent 92%);
+      pointer-events: none;
+      z-index: 12;
+      animation: haloSpinGlow 16s linear infinite;
+    }
+
+    @keyframes haloSpinGlow {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.98);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(180deg) scale(1.04);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg) scale(0.98);
+        opacity: 0.72;
+      }
+    }
+
+    .top-header {
+      position: absolute;
+      top: 26px;
+      left: 24px;
+      z-index: 20;
+    }
+
+    .main-banner {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb);
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 22px;
+      font-size: 34px;
+      font-weight: bold;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      display: inline-block;
+    }
+
+    .sub-bar {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .live-pill {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .left-panel {
+      position: absolute;
+      top: 165px;
+      left: 24px;
+      width: 340px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .counter-box {
+      background: rgba(20, 24, 38, 0.86);
+      border: 1.5px solid rgba(250, 204, 21, 0.7);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-line:last-child {
+      border-bottom: none;
+    }
+
+    .stat-val {
+      color: #fde047;
+    }
+
+    .menu-card {
+      background: rgba(24, 20, 16, 0.88);
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .menu-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #fde047;
+      text-align: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      padding: 4px 2px;
+      color: #fef3c7;
+    }
+
+    .alert-banner {
+      background: linear-gradient(90deg, rgba(22, 163, 74, 0.95), rgba(21, 128, 61, 0.95));
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .right-panel {
+      position: absolute;
+      top: 165px;
+      right: 160px;
+      width: 270px;
+      background: rgba(20, 24, 38, 0.86);
+      border: 1.5px solid rgba(250, 204, 21, 0.7);
+      border-radius: 14px;
+      padding: 12px 14px;
+      z-index: 20;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .right-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: #fde047;
+      text-align: center;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    #visitorList {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 420px;
+      overflow: hidden;
+    }
+
+    #visitorList li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      padding: 6px 8px;
+      margin-bottom: 5px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    #stageLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    .person {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .bow-badge {
+      background: rgba(250, 204, 21, 0.95);
+      color: #1e1b4b;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+      display: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .bowing .bow-badge {
+      display: block;
+    }
+
+    .nametag {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1.5px solid #fde047;
+      color: #fef08a;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      margin-bottom: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .avatar {
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: bottom center;
+    }
+
+    .avatar img {
+      width: auto;
+      height: 82px;
+      object-fit: contain;
+    }
+
+    .walking .avatar {
+      animation: stepWalk 0.28s ease-in-out infinite alternate;
+    }
+
+    @keyframes stepWalk {
+      0% {
+        transform: translateY(0px) rotate(-3deg);
+      }
+      100% {
+        transform: translateY(-7px) rotate(3deg);
+      }
+    }
+
+    .bowing .avatar {
+      animation: kneelBow 1.25s ease-in-out 3 forwards;
+    }
+
+    @keyframes kneelBow {
+      0% {
+        transform: translateY(0px) scaleY(1);
+      }
+      25% {
+        transform: translateY(10px) scaleY(0.76);
+      }
+      55% {
+        transform: translateY(16px) scaleY(0.62);
+      }
+      80% {
+        transform: translateY(8px) scaleY(0.78);
+      }
+      100% {
+        transform: translateY(0px) scaleY(1);
+      }
+    }
+
+    .meditating .nametag {
+      font-size: 12px;
+      padding: 1px 6px;
+    }
+
+    .meditating .avatar img {
+      width: auto;
+      height: 46px;
+      object-fit: contain;
+    }
+
+    .meditating .avatar {
+      animation: kneelMeditate 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes kneelMeditate {
+      0% {
+        transform: translateY(10px) scaleY(0.62);
+      }
+      100% {
+        transform: translateY(9px) scaleY(0.64);
+      }
+    }
+
+    .test-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid #facc15;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .test-bar.hidden {
+      display: none;
+    }
+
+    .test-bar input,
+    .test-bar select {
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .test-bar input {
+      width: 170px;
+    }
+
+    .btn-add {
+      font-size: 16px;
+      font-weight: bold;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #22c55e;
+      color: #052e16;
+      cursor: pointer;
+    }
+
+    .btn-toggle {
+      font-size: 15px;
+      font-weight: bold;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #f59e0b;
+      color: #1c1917;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-header">
+    <div class="main-banner">တိုက်ရိုက် ဓမ္မသဘင် Live</div>
+    <div class="sub-bar">
+      <div class="sub-pill">ဘုရားဖူး ကန်တော့ ကုသိုလ်ယူ...</div>
+      <div class="live-pill">● နေ့ခင်း</div>
+    </div>
+  </div>
+
+  <div class="left-panel">
+    <div class="counter-box">
+      <div class="stat-line">
+        <span>တရားထိုင်သူ</span>
+        <span class="stat-val"><span id="seatUsed">0</span> / 30</span>
+      </div>
+      <div class="stat-line">
+        <span>ပန်းကပ်လှူ</span>
+        <span class="stat-val" id="welcomedCount">0</span>
+      </div>
+      <div class="stat-line">
+        <span>ရှိခိုးပြီး</span>
+        <span class="stat-val" id="offeredCount">0</span>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-title">✦ ပန်းပူဇော်သက္ကာ ကန်တော့ပွဲ ✦</div>
+      <div class="menu-item"><span>🌹 Rose</span><span>+1</span></div>
+      <div class="menu-item"><span>🕯️ Candle</span><span>+5</span></div>
+      <div class="menu-item"><span>💖 Finger Heart</span><span>+10</span></div>
+      <div class="menu-item"><span>🍩 Donut</span><span>+20</span></div>
+    </div>
+
+    <div class="alert-banner" id="alertBanner">
+      ပူဇော်မှု စောင့်ဆိုင်းနေပါသည်...
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="right-title">✦ ဝင်ရောက်ဘုရားဖူး စာရင်း ✦</div>
+    <ul id="visitorList"></ul>
+  </div>
+  
+  <div class="aura-ring"></div>
+
+  <div id="stageLayer"></div>
+
+  <div class="test-bar" id="testBar">
+    <input id="nameInput" type="text" placeholder="နာမည် (ဥပမာ- Nandar)" />
+    <select id="genderSelect">
+      <option value="auto">အလိုအလျောက် ခွဲမယ်</option>
+      <option value="male">ယောကျ်ားလေး</option>
+      <option value="female">မိန်းကလေး</option>
+    </select>
+    <select id="giftSelect">
+      <option value="1|Rose">Rose (+1)</option>
+      <option value="5|Candle">Candle (+5)</option>
+      <option value="10|Finger Heart">Finger Heart (+10)</option>
+      <option value="20|Donut">Donut (+20)</option>
+    </select>
+    <button class="btn-add" id="addBtn">ထည့်မယ်</button>
+    <button class="btn-toggle" id="hideBtn">ဖျောက်မယ်</button>
+  </div>
+
+  <script>
+    const MAX_SEATS = 30;
+    let welcomed = 0;
+    let offered = 0;
+    let seatIndex = 0;
+    const queue = [];
+    let isBusy = false;
+
+    const leftSeats = [
+      { x: 430, y: 1220 }, { x: 418, y: 1255 }, { x: 406, y: 1290 }, { x: 394, y: 1325 }, { x: 382, y: 1360 },
+      { x: 370, y: 1395 }, { x: 358, y: 1430 }, { x: 346, y: 1465 }, { x: 334, y: 1500 }, { x: 322, y: 1535 },
+      { x: 310, y: 1570 }, { x: 298, y: 1605 }, { x: 286, y: 1640 }, { x: 274, y: 1675 }, { x: 262, y: 1710 }
+    ];
+
+    const rightSeats = [
+      { x: 650, y: 1220 }, { x: 662, y: 1255 }, { x: 674, y: 1290 }, { x: 686, y: 1325 }, { x: 698, y: 1360 },
+      { x: 710, y: 1395 }, { x: 722, y: 1430 }, { x: 734, y: 1465 }, { x: 746, y: 1500 }, { x: 758, y: 1535 },
+      { x: 770, y: 1570 }, { x: 782, y: 1605 }, { x: 794, y: 1640 }, { x: 806, y: 1675 }, { x: 818, y: 1710 }
+    ];
+
+    const seatCoords = [
+      { x: 405, y: 1230 }, { x: 495, y: 1230 }, { x: 585, y: 1230 }, { x: 675, y: 1230 },
+      { x: 385, y: 1350 }, { x: 488, y: 1350 }, { x: 592, y: 1350 }, { x: 695, y: 1350 },
+      { x: 365, y: 1475 }, { x: 482, y: 1475 }, { x: 598, y: 1475 }, { x: 715, y: 1475 }
+    ];
+
+
+    const seatUsedEl = document.getElementById("seatUsed");
+    const welcomedCountEl = document.getElementById("welcomedCount");
+    const offeredCountEl = document.getElementById("offeredCount");
+    const alertBannerEl = document.getElementById("alertBanner");
+    const visitorListEl = document.getElementById("visitorList");
+    const stageLayerEl = document.getElementById("stageLayer");
+    const nameInput = document.getElementById("nameInput");
+    const genderSelect = document.getElementById("genderSelect");
+    const giftSelect = document.getElementById("giftSelect");
+    const addBtn = document.getElementById("addBtn");
+    const hideBtn = document.getElementById("hideBtn");
+    const testBarEl = document.getElementById("testBar");
+
+    function detectGender(name, selectedGender) {
+      if (selectedGender === "male" || selectedGender === "female") {
+        return selectedGender;
+      }
+
+      const lower = (name || "").toLowerCase();
+      const femaleKeywords = [
+        "ma ", "ma_", "daw ", "hnin", "nandar", "su ", "su_", "phyu",
+        "thandar", "myat", "aye", "khin", "yin", "sandi", "ei ", "ei_",
+        "မ", "နန္ဒာ", "နှင်း", "စု", "ဖြူ", "သန္တာ", "မြတ်", "အေး", "ခင်"
+      ];
+      const maleKeywords = [
+        "ko ", "ko_", "mg ", "mg_", "u ", "aung", "kyaw", "min",
+        "thiha", "zaw", "lin", "htet", "wai", "myo", "soe", "hla",
+        "ကို", "မောင်", "အောင်", "ကျော်", "မင်း", "ဇော်", "လင်း", "ထက်", "ဝေ"
+      ];
+
+      if (femaleKeywords.some((k) => lower.includes(k))) return "female";
+      if (maleKeywords.some((k) => lower.includes(k))) return "male";
+
+      return "male";
+    }
+
+    function getAvatarHtml(gender) {
+      if (gender === "female") {
+        return '<img src="female.png" alt="female" onerror="this.outerHTML=\'👩\'" />';
+      }
+      return '<img src="male.png" alt="male" onerror="this.outerHTML=\'👨\'" />';
+    }
+
+    function triggerSupporter(name, amount, giftName, genderOption) {
+      const cleanName = (name || "Supporter").toString().trim() || "Supporter";
+      const cleanAmount = parseInt(amount, 10) || 1;
+      const cleanGift = giftName || "Rose";
+      const gender = detectGender(cleanName, genderOption || "auto");
+
+      welcomed += 1;
+      offered += cleanAmount;
+
+      welcomedCountEl.textContent = welcomed;
+      offeredCountEl.textContent = offered;
+
+      alertBannerEl.textContent = "✦ " + cleanName + " " + cleanGift + " (+" + cleanAmount + ") ပူဇော်ပြီးပါပြီ";
+
+      const li = document.createElement("li");
+      li.innerHTML = "<span>" + cleanName + "</span><span>" + cleanGift + " +" + cleanAmount + "</span>";
+      visitorListEl.prepend(li);
+
+      queue.push({ name: cleanName, amount: cleanAmount, gift: cleanGift, gender: gender });
+      processQueue();
+    }
+
+    function processQueue() {
+      if (isBusy || queue.length === 0) return;
+      isBusy = true;
+
+      const personData = queue.shift();
+      const currentSeat = seatCoords[seatIndex % MAX_SEATS];
+      seatIndex += 1;
+      seatUsedEl.textContent = Math.min(seatIndex, MAX_SEATS);
+
+      const el = document.createElement("div");
+      el.className = "person walking";
+      el.style.left = "540px";
+      el.style.top = "1760px";
+      el.style.zIndex = "30";
+      el.style.transition = "left 2.4s ease-in-out, top 2.4s ease-in-out, transform 2.4s ease-in-out";
+      el.style.transform = "translate(-50%, -50%) scale(1.0)";
+
+      el.innerHTML =
+        '<div class="bow-badge">ဦးချကန်တော့နေသည်...</div>' +
+        '<div class="nametag">' + personData.name + "</div>" +
+        '<div class="avatar">' + getAvatarHtml(personData.gender) + "</div>";
+
+      stageLayerEl.appendChild(el);
+      const badgeEl = el.querySelector(".bow-badge");
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.style.left = "540px";
+          el.style.top = "1160px";
+          el.style.transform = "translate(-50%, -50%) scale(0.72)";
+        });
+      });
+
+      setTimeout(function () {
+        el.classList.remove("walking");
+        el.classList.add("bowing");
+        badgeEl.textContent = "ဦးချ ၁ ကြိမ်";
+
+        setTimeout(function () {
+          badgeEl.textContent = "ဦးချ ၂ ကြိမ်";
+        }, 1250);
+
+        setTimeout(function () {
+          badgeEl.textContent = "ဦးချ ၃ ကြိမ်";
+        }, 2500);
+      }, 2400);
+
+      setTimeout(function () {
+        el.classList.remove("bowing");
+        el.classList.remove("meditating");
+        el.classList.add("walking");
+        badgeEl.textContent = "";
+        el.style.transition = "left 1.8s ease-in-out, top 1.8s ease-in-out, transform 1.8s ease-in-out";
+        el.style.left = "540px";
+        el.style.top = "1480px";
+        el.style.transform = "translate(-50%, -50%) scale(0.76)";
+      }, 6150);
+
+      setTimeout(function () {
+        el.classList.remove("walking");
+        el.classList.add("meditating");
+        el.style.zIndex = String(15 + Math.floor(currentSeat.y / 20));
+        el.style.transition = "left 1.0s ease-out, top 1.0s ease-out, transform 1.0s ease-out";
+        el.style.left = currentSeat.x + "px";
+        el.style.top = currentSeat.y + "px";
+        el.style.transform = "translate(-50%, -50%) scale(0.75)";
+      }, 7950);
+
+      setTimeout(function () {
+        isBusy = false;
+        processQueue();
+      }, 8950);
+    }
+
+    addBtn.addEventListener("click", function () {
+      const parts = giftSelect.value.split("|");
+      const amount = parseInt(parts[0], 10) || 1;
+      const giftName = parts[1] || "Rose";
+      triggerSupporter(nameInput.value, amount, giftName, genderSelect.value);
+      nameInput.value = "";
+    });
+
+    hideBtn.addEventListener("click", function () {
+      testBarEl.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
